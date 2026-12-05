@@ -1,0 +1,140 @@
+plugins {
+    id "fabric-loom" version "1.8-SNAPSHOT"
+    id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // Fabric API is resolved from the Fabric Maven repository above.
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        // Add a publishing repository here if you need one.
+    }
+}
+
+// Integration tests run in an isolated world and are excluded from the distributable mod.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        monster_chest {
+            // Fabric 1.16's resource loader reads the first root of a grouped development mod.
+            modFiles.from(sourceSets.main.output.resourcesDir, sourceSets.main.output.classesDirs)
+        }
+        monster_chest_tests {
+            modFiles.from(sourceSets.gametest.output.resourcesDir, sourceSets.gametest.output.classesDirs)
+        }
+    }
+    runs {
+        gameTest {
+            server()
+            source sourceSets.gametest
+            name "Mimic Game Tests"
+            vmArg "-Dmonster_chest.server_test"
+            vmArg "-Dmonster_chest.test_report=${layout.buildDirectory.file('gametest-results.xml').get().asFile}"
+            programArg "nogui"
+            runDir "build/gametest"
+        }
+        visualTest {
+            client()
+            source sourceSets.gametest
+            name "Mimic Visual Test"
+            vmArg "-Dmonster_chest.visual_test"
+            programArgs "--width", "1280", "--height", "720", "--username", "MimicTest"
+            runDir "build/visualtest"
+        }
+    }
+}
+
+// Gradle runs on JDK 17+, while the isolated game can run on Java 8, 17 or 21.
+tasks.withType(JavaExec).configureEach {
+    if (project.hasProperty("minecraftJavaHome")) {
+        executable = new File(project.property("minecraftJavaHome"), "bin/java.exe").absolutePath
+    }
+    maxHeapSize = "2G"
+}
+
+tasks.named("runGameTest") {
+    doFirst {
+        def testDir = file("build/gametest")
+        testDir.mkdirs()
+        new File(testDir, "eula.txt").text = "eula=true\n"
+        new File(testDir, "server.properties").text = """online-mode=false
+server-ip=127.0.0.1
+server-port=0
+level-type=flat
+level-name=test-world
+generate-structures=false
+spawn-animals=false
+spawn-monsters=false
+spawn-npcs=false
+view-distance=3
+max-tick-time=0
+motd=Monster Chest isolated integration tests
+"""
+        file("build/integration-results.json").delete()
+    }
+    doLast {
+        def reportFile = file("build/integration-results.json")
+        if (!reportFile.exists()) throw new GradleException("Server did not finish the integration tests")
+        def report = new groovy.json.JsonSlurper().parse(reportFile)
+        if (report.tests != 18 || report.failures != 0) {
+            throw new GradleException("Integration tests failed: ${report}")
+        }
+    }
+}
+
+tasks.named("runVisualTest") {
+    doFirst {
+        fileTree("build/visualtest/captures").matching { include "*.png" }.each { it.delete() }
+    }
+}

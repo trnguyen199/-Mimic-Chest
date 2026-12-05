@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.monsterchest.MonsterChestFabric"],
+    "client": ["com.example.monsterchest.MonsterChestFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": ">=26.1 <=26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

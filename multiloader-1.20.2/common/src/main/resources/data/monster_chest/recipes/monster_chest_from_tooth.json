@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "monster_chest:mimic_tooth"
+    }
+  ],
+  "result": {
+    "item": "monster_chest:monster_chest",
+    "count": 1
+  }
+}

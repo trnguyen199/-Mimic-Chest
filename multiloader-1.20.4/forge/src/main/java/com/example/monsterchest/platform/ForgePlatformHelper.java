@@ -1,0 +1,177 @@
+package com.example.monsterchest.platform;
+
+import com.example.monsterchest.Constants;
+import com.example.monsterchest.MimicFangItem;
+import com.example.monsterchest.MonsterChestEntity;
+import com.example.monsterchest.platform.services.IPlatformHelper;
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+public class ForgePlatformHelper implements IPlatformHelper {
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Constants.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Constants.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
+    private static final List<AttributeRegistration<?>> ATTRIBUTES = new ArrayList<>();
+    private static final List<TabAddition> VANILLA_TABS = new ArrayList<>();
+
+    public static void registerAll(IEventBus modEventBus) {
+        ENTITIES.register(modEventBus);
+        BLOCKS.register(modEventBus);
+        ITEMS.register(modEventBus);
+        TABS.register(modEventBus);
+        modEventBus.addListener(ForgePlatformHelper::onEntityAttributes);
+        modEventBus.addListener(ForgePlatformHelper::onBuildCreativeTabs);
+    }
+
+    private static void onEntityAttributes(EntityAttributeCreationEvent event) {
+        for (AttributeRegistration<?> reg : ATTRIBUTES) {
+            reg.register(event);
+        }
+    }
+
+    private static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+        for (TabAddition add : VANILLA_TABS) {
+            if (event.getTabKey().equals(add.tabKey())) {
+                event.accept(add.item().get());
+            }
+        }
+    }
+
+    @Override
+    public String getPlatformName() {
+        return "Forge";
+    }
+
+    @Override
+    public boolean isModLoaded(String modId) {
+        return ModList.get().isLoaded(modId);
+    }
+
+    @Override
+    public boolean isDevelopmentEnvironment() {
+        return !FMLLoader.isProduction();
+    }
+
+    @Override
+    public Path getConfigDirectory() {
+        return FMLPaths.CONFIGDIR.get();
+    }
+
+    @Override
+    public Supplier<Block> registerBlock(String name, Supplier<Block> factory) {
+        return BLOCKS.register(name, factory);
+    }
+
+    @Override
+    public Supplier<Item> registerItem(String name, Supplier<Item> factory) {
+        return ITEMS.register(name, factory);
+    }
+
+    @Override
+    public Supplier<Item> registerMimicFang(String name) {
+        return ITEMS.register(name, MimicFangItem::new);
+    }
+
+    @Override
+    public Supplier<Item> registerSpawnEgg(String name, Supplier<EntityType<MonsterChestEntity>> entityType, int primaryColor, int secondaryColor) {
+        return ITEMS.register(name, () -> new ForgeSpawnEggItem(entityType, primaryColor, secondaryColor, new Item.Properties()));
+    }
+
+    @Override
+    public <T extends Entity> Supplier<EntityType<T>> registerEntity(String name, Supplier<EntityType<T>> factory) {
+        return ENTITIES.register(name, factory);
+    }
+
+    @Override
+    public <T extends LivingEntity> void registerEntityAttributes(
+            Supplier<EntityType<T>> entityType,
+            Supplier<AttributeSupplier.Builder> attributes) {
+        ATTRIBUTES.add(new AttributeRegistration<>(entityType, attributes));
+    }
+
+    @Override
+    public void registerCreativeTabs(
+            Supplier<Item> chestItem,
+            Supplier<Item> toothItem,
+            Supplier<Item> fangItem,
+            Supplier<Item> spawnEggItem) {
+        TABS.register("monster_chest", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.monster_chest.monster_chest"))
+                .icon(() -> new ItemStack(chestItem.get()))
+                .displayItems((params, output) -> {
+                    output.accept(chestItem.get());
+                    output.accept(toothItem.get());
+                    output.accept(fangItem.get());
+                    output.accept(spawnEggItem.get());
+                })
+                .build());
+        VANILLA_TABS.add(new TabAddition(tab("functional_blocks"), chestItem));
+        VANILLA_TABS.add(new TabAddition(tab("redstone_blocks"), chestItem));
+        VANILLA_TABS.add(new TabAddition(tab("ingredients"), toothItem));
+        VANILLA_TABS.add(new TabAddition(tab("combat"), fangItem));
+        VANILLA_TABS.add(new TabAddition(tab("spawn_eggs"), spawnEggItem));
+    }
+
+    private static ResourceKey<CreativeModeTab> tab(String path) {
+        return ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourceLocation("minecraft", path));
+    }
+
+    @Override
+    public void registerChunkLoadListener(BiConsumer<ServerLevel, ChunkAccess> listener) {
+        MinecraftForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {
+            if (event.getLevel() instanceof ServerLevel serverLevel) {
+                listener.accept(serverLevel, event.getChunk());
+            }
+        });
+    }
+
+    @Override
+    public void registerCommands(Consumer<CommandDispatcher<CommandSourceStack>> registrar) {
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> registrar.accept(event.getDispatcher()));
+    }
+
+    private record TabAddition(ResourceKey<CreativeModeTab> tabKey, Supplier<Item> item) {
+    }
+
+    private record AttributeRegistration<T extends LivingEntity>(
+            Supplier<EntityType<T>> entityType,
+            Supplier<AttributeSupplier.Builder> attributes) {
+        void register(EntityAttributeCreationEvent event) {
+            event.put(entityType.get(), attributes.get().build());
+        }
+    }
+}

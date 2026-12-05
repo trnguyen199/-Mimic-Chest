@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "monster_chest_tests",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.example.monsterchest.MonsterChestGameTests"],
+    "client": ["com.example.monsterchest.client.MimicVisualTest"]
+  },
+  "depends": {
+    "monster_chest": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

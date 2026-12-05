@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "monster_chest",
+  "version": "${version}",
+  "name": "Monster Chest",
+  "description": "A chest that turns into a monster when opened.",
+  "authors": [
+    "YourName"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.monsterchest.MonsterChestMod"
+    ],
+    "client": [
+      "com.example.monsterchest.client.MonsterChestClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

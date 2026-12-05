@@ -1,0 +1,7 @@
+{
+  "block.monster_chest.monster_chest": "Monster Chest",
+  "item.monster_chest.monster_chest": "Monster Chest",
+  "entity.monster_chest.mimic": "Mimic",
+  "death.attack.monster_chest.mimic_bite": "%1$s was devoured by %2$s",
+  "death.attack.monster_chest.mimic_bite.player": "%1$s was devoured by %2$s"
+}

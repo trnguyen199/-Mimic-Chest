@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+
+[[mods]]
+modId="monster_chest"
+version="${version}"
+displayName="Monster Chest (Forge)"
+authors="YourName"
+description='''A chest that turns into a monster when opened. Forge 1.16.5 port.'''
+
+[[dependencies.monster_chest]]
+modId="forge"
+mandatory=true
+versionRange="[36.2,37)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.monster_chest]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.16.6)"
+ordering="NONE"
+side="BOTH"

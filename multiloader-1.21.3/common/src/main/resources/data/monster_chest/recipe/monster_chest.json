@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " B ",
+    "ITI",
+    " E "
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:trapped_chest",
+    "E": "minecraft:fermented_spider_eye"
+  },
+  "result": {
+    "id": "monster_chest:monster_chest",
+    "count": 1
+  }
+}

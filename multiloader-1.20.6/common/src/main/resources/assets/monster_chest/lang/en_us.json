@@ -1,0 +1,12 @@
+{
+  "block.monster_chest.monster_chest": "Monster Chest",
+  "item.monster_chest.monster_chest": "Monster Chest",
+  "item.monster_chest.mimic_tooth": "Mimic Tooth",
+  "item.monster_chest.mimic_fang": "Mimic Fang",
+  "item.monster_chest.mimic_fang.tooltip": "Inflicts Poison and deals bonus damage to poisoned foes",
+  "item.monster_chest.mimic_spawn_egg": "Mimic Spawn Egg",
+  "itemGroup.monster_chest.monster_chest": "Monster Chest",
+  "entity.monster_chest.mimic": "Mimic",
+  "death.attack.monster_chest.mimic_bite": "%1$s was devoured by %2$s",
+  "death.attack.monster_chest.mimic_bite.player": "%1$s was devoured by %2$s"
+}

@@ -1,0 +1,42 @@
+package com.example.monsterchest;
+
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** Tracks chunks that have already been processed by Mimic worldgen so reloads never duplicate chests. */
+public class MimicWorldgenState extends SavedData {
+    private static final String KEY = "monster_chest_worldgen";
+
+    private final LongOpenHashSet processedChunks = new LongOpenHashSet();
+
+    public static MimicWorldgenState get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(MimicWorldgenState::load, MimicWorldgenState::new, KEY);
+    }
+
+    public boolean isProcessed(ChunkPos pos) {
+        return processedChunks.contains(pos.toLong());
+    }
+
+    public void markProcessed(ChunkPos pos) {
+        if (processedChunks.add(pos.toLong())) {
+            setDirty();
+        }
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag) {
+        tag.putLongArray("ProcessedChunks", processedChunks.toLongArray());
+        return tag;
+    }
+
+    private static MimicWorldgenState load(CompoundTag tag) {
+        MimicWorldgenState state = new MimicWorldgenState();
+        for (long chunkLong : tag.getLongArray("ProcessedChunks")) {
+            state.processedChunks.add(chunkLong);
+        }
+        return state;
+    }
+}

@@ -1,0 +1,12 @@
+plugins {
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+base {
+    archivesName = "monster-chest-common-${project.minecraft_version}"
+}
+neoForge {
+    neoFormVersion = project.neoform_version
+}
+dependencies {
+    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+}

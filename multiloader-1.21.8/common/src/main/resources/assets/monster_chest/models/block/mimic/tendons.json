@@ -1,0 +1,176 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "chest": "monster_chest:block/monster_chest",
+    "rim": "minecraft:block/black_terracotta",
+    "mouth": "minecraft:block/black_concrete",
+    "inner": "minecraft:block/dark_oak_planks",
+    "tooth": "minecraft:block/bone_block_side",
+    "tooth_tip": "minecraft:block/sandstone_top",
+    "tongue": "minecraft:block/magenta_terracotta",
+    "tongue_tip": "minecraft:block/pink_concrete",
+    "tongue_shadow": "minecraft:block/purple_terracotta",
+    "lock": "minecraft:block/iron_block",
+    "lock_dark": "minecraft:block/gray_concrete",
+    "claw": "minecraft:block/yellow_terracotta"
+  },
+  "elements": [
+    {
+      "name": "left_tendon",
+      "from": [
+        2.1,
+        9.8,
+        10.8
+      ],
+      "to": [
+        2.6,
+        16.9,
+        11.4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10,
+          11.1
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "right_tendon",
+      "from": [
+        13.45,
+        9.8,
+        10.8
+      ],
+      "to": [
+        13.95,
+        16.9,
+        11.4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10,
+          11.1
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    }
+  ]
+}

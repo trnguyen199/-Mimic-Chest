@@ -1,0 +1,30 @@
+plugins {
+    id 'fabric-loom' version "${fabric_loom_version}"
+}
+base {
+    archivesName = "monster-chest-fabric-${project.minecraft_version}"
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mod_id", project.mod_id
+    inputs.property "mod_name", project.mod_name
+    inputs.property "mod_description", project.mod_description
+    inputs.property "mod_author", project.mod_author
+    inputs.property "mod_license", project.mod_license
+    filesMatching("fabric.mod.json") {
+        expand(
+                "version": project.version,
+                "mod_id": project.mod_id,
+                "mod_name": project.mod_name,
+                "mod_description": project.mod_description,
+                "mod_author": project.mod_author,
+                "mod_license": project.mod_license
+        )
+    }
+}

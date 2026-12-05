@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "monster_chest:block/monster_chest"
+    },
+    "facing=east": {
+      "model": "monster_chest:block/monster_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "monster_chest:block/monster_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "monster_chest:block/monster_chest",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="MIT"
+[[mods]]
+modId="monster_chest_tests"
+version="1.0.0"
+displayName="Monster Chest Integration Tests"

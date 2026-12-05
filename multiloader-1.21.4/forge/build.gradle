@@ -1,0 +1,36 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+base {
+    archivesName = "monster-chest-forge-${project.minecraft_version}"
+}
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+}
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+}
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mod_id", project.mod_id
+    inputs.property "mod_name", project.mod_name
+    inputs.property "mod_description", project.mod_description
+    inputs.property "mod_author", project.mod_author
+    inputs.property "mod_license", project.mod_license
+    filesMatching("META-INF/mods.toml") {
+        expand(
+                "version": project.version,
+                "mod_id": project.mod_id,
+                "mod_name": project.mod_name,
+                "mod_description": project.mod_description,
+                "mod_author": project.mod_author,
+                "mod_license": project.mod_license
+        )
+    }
+}
+jar {
+    manifest.attributes([
+            "Implementation-Title": project.mod_name,
+            "Implementation-Version": project.version
+    ])
+}

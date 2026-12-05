@@ -1,0 +1,191 @@
+package com.example.monsterchest.client;
+
+import com.example.monsterchest.MonsterChestBlock;
+import com.example.monsterchest.MonsterChestEntity;
+import com.example.monsterchest.MonsterChestMod;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.block.Blocks;
+import net.minecraft.client.MinecraftClient;
+import net.fabricmc.fabric.api.client.model.BakedModelManagerHelper;
+import net.minecraft.client.gui.screen.TitleScreen;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.util.ScreenshotRecorder;
+import net.minecraft.util.registry.Registry;
+import net.minecraft.util.registry.DynamicRegistryManager;
+import net.minecraft.resource.DataPackSettings;
+import net.minecraft.util.Hand;
+import net.minecraft.server.integrated.IntegratedServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.GameMode;
+import net.minecraft.world.GameRules;
+import net.minecraft.world.gen.GeneratorOptions;
+import net.minecraft.world.gen.WorldPresets;
+import net.minecraft.world.level.LevelInfo;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/** Isolated, self-closing client smoke test. Never included in the release JAR. */
+public class MimicVisualTest implements ClientModInitializer {
+    private boolean started;
+    private boolean prepared;
+    private boolean sawBite;
+    private int ticks;
+    private int lastCapturedTick = -1;
+    private volatile int mimicId = -1;
+
+    @Override
+    public void onInitializeClient() {
+        if (System.getProperty("monster_chest.visual_test") == null) {
+            return;
+        }
+        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        WorldRenderEvents.END.register(context -> capture(MinecraftClient.getInstance()));
+    }
+
+    private void tick(MinecraftClient client) {
+        if (!started && client.getOverlay() == null && client.currentScreen instanceof TitleScreen) {
+            for (var id : MonsterChestRenderer.MODELS) {
+                var model = BakedModelManagerHelper.getModel(client.getBakedModelManager(), id);
+                if (model == null || model == client.getBakedModelManager().getMissingModel()
+                        || model.getQuads(null, null, Random.create()).isEmpty()) {
+                    throw new IllegalStateException("Missing mimic part: " + id);
+                }
+                for (var quad : model.getQuads(null, null, Random.create())) {
+                    if (quad.getSprite().getId().getPath().equals("missingno")) {
+                        throw new IllegalStateException("Missing texture on mimic part: " + id);
+                    }
+                }
+            }
+            started = true;
+            client.options.pauseOnLostFocus = false;
+            client.options.hudHidden = true;
+            client.options.getViewDistance().setValue(2);
+            client.options.getMaxFps().setValue(60);
+            client.options.getFov().setValue(55);
+            var registries = DynamicRegistryManager.createAndLoad();
+            client.createIntegratedServerLoader().createAndStart(
+                    "mimic-visual-" + System.currentTimeMillis(),
+                    new LevelInfo("Mimic Visual Test", GameMode.CREATIVE, false, Difficulty.NORMAL,
+                            true, new GameRules(), DataPackSettings.SAFE_MODE),
+                    registries,
+                    registries.get(Registry.WORLD_PRESET_KEY).get(WorldPresets.FLAT)
+                            .createGeneratorOptions(1, false, false));
+        }
+        if (!started || client.world == null || client.player == null || client.getServer() == null) {
+            return;
+        }
+        if (!prepared) {
+            prepared = true;
+            client.setScreen(null);
+            client.getServer().execute(() -> prepare(client.getServer()));
+        }
+        ++ticks;
+        if (ticks == 100) {
+            client.getServer().execute(() -> awaken(client.getServer()));
+        }
+        if (ticks >= 130 && ticks <= 190 && ticks % 20 == 10) {
+            client.getServer().execute(() -> {
+                var entity = client.getServer().getOverworld().getEntityById(mimicId);
+                if (entity != null) {
+                    entity.getEntityWorld().sendEntityStatus(entity, (byte) 100);
+                }
+            });
+        }
+        if (client.world.getEntityById(mimicId) instanceof MonsterChestEntity mimic
+                && mimic.getBiteProgress(0) > 0.5) {
+            sawBite = true;
+        }
+        if (ticks > 205) {
+            if (!sawBite) {
+                throw new IllegalStateException("Bite animation was not synchronized to the client");
+            }
+            System.out.println("MIMIC VISUAL TEST PASSED: all eight models loaded, block awakened, bite synchronized.");
+            client.scheduleStop();
+        }
+    }
+
+    private void prepare(IntegratedServer server) {
+        ServerWorld world = server.getOverworld();
+        world.setTimeOfDay(6000);
+        world.getGameRules().get(GameRules.DO_DAYLIGHT_CYCLE).set(false, server);
+        world.getGameRules().get(GameRules.DO_MOB_SPAWNING).set(false, server);
+        world.setWeather(0, 100000, false, false);
+        for (int x = -9; x <= 9; x++) {
+            for (int z = -9; z <= 9; z++) {
+                world.setBlockState(new BlockPos(x, 63, z), Blocks.SMOOTH_STONE.getDefaultState());
+            }
+        }
+        var chest = MonsterChestMod.MONSTER_CHEST.getDefaultState().with(MonsterChestBlock.FACING, Direction.NORTH);
+        world.setBlockState(new BlockPos(-1, 64, 0), chest);
+        world.setBlockState(new BlockPos(1, 64, 0), chest);
+        ServerPlayerEntity player = server.getPlayerManager().getPlayerList().get(0);
+        var commands = server.getCommandManager();
+        var source = player.getCommandSource().withLevel(4);
+        if (commands.executeWithPrefix(source, "give @s monster_chest:monster_chest") != 1
+                || player.getInventory().count(MonsterChestMod.MONSTER_CHEST_ITEM) != 1) {
+            throw new IllegalStateException("Original /give command failed");
+        }
+        if (commands.executeWithPrefix(source, "summon monster_chest:mimic 6 64 6 {NoAI:1b}") != 1) {
+            throw new IllegalStateException("Original /summon command failed");
+        }
+        var summoned = world.getEntitiesByClass(MonsterChestEntity.class,
+                new net.minecraft.util.math.Box(5, 63, 5, 7, 67, 7), entity -> true);
+        if (summoned.size() != 1) {
+            throw new IllegalStateException("/summon did not create the original mimic entity");
+        }
+        summoned.forEach(MonsterChestEntity::discard);
+        System.out.println("MIMIC COMMAND TESTS PASSED: /give and /summon retain their original IDs.");
+        player.changeGameMode(GameMode.SPECTATOR);
+        player.teleport(world, 3.8, 65, -5.8, 29.5f, 16);
+    }
+
+    private void awaken(IntegratedServer server) {
+        ServerWorld world = server.getOverworld();
+        BlockPos pos = new BlockPos(1, 64, 0);
+        ServerPlayerEntity player = server.getPlayerManager().getPlayerList().get(0);
+        world.getBlockState(pos).onUse(world, player, Hand.MAIN_HAND,
+                new BlockHitResult(Vec3d.ofCenter(pos), Direction.NORTH, pos, false));
+        for (var entity : world.getEntitiesByClass(MonsterChestEntity.class,
+                new net.minecraft.util.math.Box(pos).expand(2), entity -> true)) {
+            entity.setAiDisabled(true);
+            mimicId = entity.getId();
+        }
+    }
+
+    private void capture(MinecraftClient client) {
+        if (!prepared || client.world == null || ticks == lastCapturedTick) {
+            return;
+        }
+        String name;
+        if (ticks == 80) {
+            name = "before.png";
+        } else if (ticks == 123) {
+            name = "after.png";
+        } else if (ticks >= 130 && ticks <= 190 && ticks % 2 == 0) {
+            name = "frame-" + ticks + ".png";
+        } else {
+            return;
+        }
+        lastCapturedTick = ticks;
+        Path output = client.runDirectory.toPath().resolve("captures").resolve(name);
+        try {
+            Files.createDirectories(output.getParent());
+            try (NativeImage image = ScreenshotRecorder.takeScreenshot(client.getFramebuffer())) {
+                image.writeTo(output);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Could not save visual test frame", e);
+        }
+    }
+}

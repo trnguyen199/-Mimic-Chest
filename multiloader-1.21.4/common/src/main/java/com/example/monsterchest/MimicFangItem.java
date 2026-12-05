@@ -1,0 +1,39 @@
+package com.example.monsterchest;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
+public class MimicFangItem extends SwordItem {
+    public MimicFangItem(ResourceKey<Item> key) {
+        super(ToolMaterial.IRON, 3.0f, -2.1f, new Item.Properties().setId(key));
+    }
+
+    @Override
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        if (attacker.level() instanceof ServerLevel serverLevel) {
+            if (target.hasEffect(MobEffects.POISON)) {
+                target.hurtServer(serverLevel, attacker.damageSources().magic(), 2.0f);
+            }
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), attacker);
+        }
+        return super.hurtEnemy(stack, target, attacker);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("item.monster_chest.mimic_fang.tooltip").withStyle(ChatFormatting.DARK_PURPLE));
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
+}

@@ -1,0 +1,94 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods {
+                monster_chest { source sourceSets.main }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+        gameTestServer {
+            workingDirectory project.file('build/gametest')
+            property 'forge.enabledGameTestNamespaces', 'monster_chest_tests'
+            property 'forge.gameTestServer', 'true'
+            property 'monster_chest.test_report', project.file('build/gametest-results.xml').absolutePath
+            mods {
+                monster_chest_tests { source sourceSets.gametest }
+            }
+        }
+        visualTest {
+            parent minecraft.runs.client
+            workingDirectory project.file('build/visualtest')
+            property 'monster_chest.visual_test', 'true'
+            args '--width', '1280', '--height', '720', '--username', 'MimicTest'
+            mods {
+                monster_chest_tests { source sourceSets.gametest }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand version: project.version }
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.archives_base_name}" } }
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+
+tasks.register('runGameTest') { dependsOn 'runGameTestServer' }
+
+tasks.configureEach {
+    if (name == 'runGameTestServer') {
+        doFirst {
+            // Only the disposable integration-test server uses this directory.
+            def testDir = project.file('build/gametest')
+            testDir.mkdirs()
+            new File(testDir, 'eula.txt').text = 'eula=true\n'
+            new File(testDir, 'server.properties').text = '''level-name=world-flat
+level-type=minecraft:flat
+generate-structures=false
+online-mode=false
+view-distance=2
+simulation-distance=2
+spawn-protection=0
+'''
+        }
+    }
+}

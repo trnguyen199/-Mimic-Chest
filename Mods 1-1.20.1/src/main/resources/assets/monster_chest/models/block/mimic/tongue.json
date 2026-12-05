@@ -1,0 +1,401 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "chest": "monster_chest:block/monster_chest",
+    "rim": "minecraft:block/black_terracotta",
+    "mouth": "minecraft:block/black_concrete",
+    "inner": "minecraft:block/dark_oak_planks",
+    "tooth": "minecraft:block/bone_block_side",
+    "tooth_tip": "minecraft:block/sandstone_top",
+    "tongue": "minecraft:block/magenta_terracotta",
+    "tongue_tip": "minecraft:block/pink_concrete",
+    "tongue_shadow": "minecraft:block/purple_terracotta",
+    "lock": "minecraft:block/iron_block",
+    "lock_dark": "minecraft:block/gray_concrete",
+    "claw": "minecraft:block/yellow_terracotta"
+  },
+  "elements": [
+    {
+      "name": "tongue_root",
+      "from": [
+        4.7,
+        8.6,
+        9.1
+      ],
+      "to": [
+        11.3,
+        10.3,
+        13.65
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        }
+      }
+    },
+    {
+      "name": "tongue_rising",
+      "from": [
+        4.9,
+        9.5,
+        8.5
+      ],
+      "to": [
+        11.1,
+        14.5,
+        10.1
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.5,
+          9.3
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tongue_fold",
+      "from": [
+        4.9,
+        13.5,
+        4.2
+      ],
+      "to": [
+        11.1,
+        15,
+        8.6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          14.1,
+          8.6
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "tongue_tip",
+      "from": [
+        5.25,
+        14.45,
+        2.8
+      ],
+      "to": [
+        10.75,
+        15.75,
+        5.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_tip"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          15.1,
+          5.5
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    },
+    {
+      "name": "tongue_centre",
+      "from": [
+        7.7,
+        15.66,
+        3.4
+      ],
+      "to": [
+        8.05,
+        15.78,
+        4.6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#tongue_shadow"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          15.1,
+          5.5
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

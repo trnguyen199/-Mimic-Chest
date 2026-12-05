@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="MIT"
+
+[[mods]]
+modId="monster_chest"
+version="${version}"
+displayName="Monster Chest (Forge)"
+authors="YourName"
+description='''A chest that awakens into a hunting Mimic. Forge 1.19.2 port.'''
+
+[[dependencies.monster_chest]]
+modId="forge"
+mandatory=true
+versionRange="[43.5.0,44)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.monster_chest]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.19.2,1.19.3)"
+ordering="NONE"
+side="BOTH"

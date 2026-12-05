@@ -1,0 +1,12 @@
+{
+  "block.monster_chest.monster_chest": "Rương Quái Vật",
+  "item.monster_chest.monster_chest": "Rương Quái Vật",
+  "item.monster_chest.mimic_tooth": "Răng Mimic",
+  "item.monster_chest.mimic_fang": "Nanh Mimic",
+  "item.monster_chest.mimic_fang.tooltip": "Gây Độc khi đánh và tăng sát thương lên mục tiêu đang trúng độc",
+  "item.monster_chest.mimic_spawn_egg": "Trứng Triệu Hồi Mimic",
+  "itemGroup.monster_chest.monster_chest": "Rương Quái Vật",
+  "entity.monster_chest.mimic": "Rương Quái Vật",
+  "death.attack.monster_chest.mimic_bite": "%1$s bị %2$s nuốt chửng",
+  "death.attack.monster_chest.mimic_bite.player": "%1$s bị %2$s nuốt chửng"
+}
