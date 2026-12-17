@@ -24,6 +24,12 @@ A survival-ready Minecraft mod that disguises deadly **Mimic Chests** among dung
 - Download the latest `.jar` from **GitHub Releases** (or CurseForge) and place it in your `mods/` folder.
 - Required on both client and server for multiplayer.
 
+## In-Game Commands
+
+- `/give @p monster_chest:monster_chest` — Get a placeable Mimic Chest trap.
+- `/summon monster_chest:mimic` — Summon a Mimic directly.
+- `/monsterchest reload` — Reload `config/monster_chest.json` without restarting.
+
 ## Building & Testing
 
 Requires **Java 21** and **Gradle 8.10.2**:
