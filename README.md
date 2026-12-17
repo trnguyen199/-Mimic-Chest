@@ -50,3 +50,7 @@ Licensed under the [MIT License](LICENSE).
 ## Supported Loaders
 
 - Fabric, Forge, NeoForge (multiloader builds available in GitHub Releases).
+
+## Supported Loaders
+
+- Fabric, Forge, NeoForge (multiloader builds available in GitHub Releases).
