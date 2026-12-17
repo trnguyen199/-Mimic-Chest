@@ -20,8 +20,8 @@ A survival-ready Minecraft mod that disguises deadly **Mimic Chests** among dung
 
 ## Installation
 
-- **Minecraft**: `1.21.1` (Fabric Loader `>= 0.16.5`, Java `21`, Fabric API).
-- Download the latest `.jar` from **GitHub Releases** (or CurseForge) and place it in your `mods/` folder.
+- **Main project**: Minecraft `1.21.1` with Fabric Loader `>= 0.16.5`, Java `21`, and Fabric API.
+- Download the `.jar` for your Minecraft version and mod loader from **GitHub Releases** (or CurseForge), then place it in your `mods/` folder.
 - Required on both client and server for multiplayer.
 
 ## In-Game Commands
