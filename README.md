@@ -46,3 +46,7 @@ gradle runVisualTest
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Supported Loaders
+
+- Fabric, Forge, NeoForge (multiloader builds available in GitHub Releases).
