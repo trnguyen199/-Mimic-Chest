@@ -141,7 +141,14 @@ public class MimicVisualTest implements ClientModInitializer {
         var chest = MonsterChestMod.MONSTER_CHEST.getDefaultState().with(MonsterChestBlock.FACING, Direction.NORTH);
         world.setBlockState(new BlockPos(-1, 64, 0), chest);
         world.setBlockState(new BlockPos(1, 64, 0), chest);
+        if (!"Chest".equals(MonsterChestMod.MONSTER_CHEST.getName().getString())) {
+            throw new IllegalStateException("Expected disguised block name 'Chest', got: "
+                    + MonsterChestMod.MONSTER_CHEST.getName().getString());
+        }
         ServerPlayerEntity player = server.getPlayerManager().getPlayerList().getFirst();
+        player.getInventory().setStack(0, new net.minecraft.item.ItemStack(MonsterChestMod.MIMIC_FANG));
+        player.getInventory().setStack(1, new net.minecraft.item.ItemStack(MonsterChestMod.MIMIC_SHIELD));
+        player.getInventory().setStack(2, new net.minecraft.item.ItemStack(MonsterChestMod.MIMIC_CHARM));
         player.changeGameMode(GameMode.SPECTATOR);
         player.teleport(world, 3.8, 65, -5.8, 29.5f, 16);
     }
@@ -174,6 +181,9 @@ public class MimicVisualTest implements ClientModInitializer {
             name = "tongue.png";
         } else if (ticks == 214) {
             name = "lunge.png";
+        } else if (ticks == 220) {
+            client.options.hudHidden = false;
+            name = "v120_items.png";
         } else {
             return;
         }
