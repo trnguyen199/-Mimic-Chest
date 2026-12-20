@@ -2,13 +2,16 @@ package com.example.monsterchest;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -61,6 +64,18 @@ public class MonsterChestMod implements ModInitializer {
             new MimicFangItem(new Item.Settings())
     );
 
+    public static final Item MIMIC_SHIELD = Registry.register(
+            Registries.ITEM,
+            id("mimic_shield"),
+            new MimicShieldItem(new Item.Settings().maxDamage(384))
+    );
+
+    public static final Item MIMIC_CHARM = Registry.register(
+            Registries.ITEM,
+            id("mimic_charm"),
+            new MimicCharmItem(new Item.Settings().maxCount(1))
+    );
+
     public static final Item MIMIC_SPAWN_EGG = Registry.register(
             Registries.ITEM,
             id("mimic_spawn_egg"),
@@ -75,6 +90,15 @@ public class MonsterChestMod implements ModInitializer {
         MimicConfig.load();
         FabricDefaultAttributeRegistry.register(MIMIC, MonsterChestEntity.createMimicAttributes());
         MimicWorldgen.register();
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (entity instanceof PlayerEntity player
+                    && player.isBlocking()
+                    && player.getActiveItem().isOf(MIMIC_SHIELD)
+                    && source.getAttacker() instanceof LivingEntity attacker) {
+                MimicShieldItem.onBlockedAttack(player, attacker);
+            }
+            return true;
+        });
 
         Registry.register(Registries.ITEM_GROUP, MONSTER_CHEST_TAB, FabricItemGroup.builder()
                 .displayName(Text.translatable("itemGroup.monster_chest.monster_chest"))
@@ -83,6 +107,8 @@ public class MonsterChestMod implements ModInitializer {
                     entries.add(MONSTER_CHEST_ITEM);
                     entries.add(MIMIC_TOOTH);
                     entries.add(MIMIC_FANG);
+                    entries.add(MIMIC_SHIELD);
+                    entries.add(MIMIC_CHARM);
                     entries.add(MIMIC_SPAWN_EGG);
                 })
                 .build());

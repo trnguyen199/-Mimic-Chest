@@ -17,6 +17,8 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
@@ -119,6 +121,12 @@ public class MonsterChestBlock extends Block {
     @Override
     protected BlockState mirror(BlockState state, BlockMirror mirror) {
         return state.rotate(mirror.getRotation(state.get(FACING)));
+    }
+
+    @Override
+    public MutableText getName() {
+        // Disguise placed block name as vanilla "Chest" so Jade/WTHIT/F3 do not spoil the ambush.
+        return Text.translatable("block.minecraft.chest");
     }
 
     @Override

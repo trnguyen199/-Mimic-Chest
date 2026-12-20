@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:shield"
+    },
+    {
+      "item": "monster_chest:mimic_tooth"
+    },
+    {
+      "item": "monster_chest:mimic_tooth"
+    }
+  ],
+  "result": {
+    "id": "monster_chest:mimic_shield",
+    "count": 1
+  }
+}
