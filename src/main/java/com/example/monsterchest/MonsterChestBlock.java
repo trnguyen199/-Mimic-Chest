@@ -14,8 +14,10 @@ import net.minecraft.util.BlockRotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.util.hit.BlockHitResult;
@@ -117,6 +119,24 @@ public class MonsterChestBlock extends Block {
     @Override
     protected BlockState mirror(BlockState state, BlockMirror mirror) {
         return state.rotate(mirror.getRotation(state.get(FACING)));
+    }
+
+    @Override
+    public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+        if (!MimicConfig.get().enableAmbientHints) {
+            return;
+        }
+        if (random.nextFloat() < 0.22f) {
+            double x = pos.getX() + 0.25 + random.nextDouble() * 0.5;
+            double y = pos.getY() + 0.88 + random.nextDouble() * 0.12;
+            double z = pos.getZ() + 0.25 + random.nextDouble() * 0.5;
+            world.addParticle(ParticleTypes.WITCH, x, y, z, 0.0, 0.02, 0.0);
+        }
+        if (random.nextFloat() < 0.06f) {
+            world.playSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                    SoundEvents.BLOCK_CHEST_LOCKED, SoundCategory.BLOCKS,
+                    0.14f, 0.65f + random.nextFloat() * 0.15f, false);
+        }
     }
 
     @Override

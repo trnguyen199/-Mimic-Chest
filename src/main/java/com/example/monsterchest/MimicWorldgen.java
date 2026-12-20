@@ -172,10 +172,19 @@ public final class MimicWorldgen {
         if (lootTable == null) {
             return false;
         }
+        String fullId = lootTable.getValue().toString();
         String path = lootTable.getValue().getPath();
-        // Keep starter bonus chests and friendly village chests safe.
+        // Keep starter bonus chests, friendly village chests, and any user-blacklisted loot tables safe.
         if (path.equals("chests/spawn_bonus_chest") || path.startsWith("chests/village/")) {
             return false;
+        }
+        List<String> blacklist = MimicConfig.get().lootTableBlacklist;
+        if (blacklist != null) {
+            for (String blocked : blacklist) {
+                if (blocked != null && !blocked.isEmpty() && (fullId.equals(blocked) || fullId.startsWith(blocked))) {
+                    return false;
+                }
+            }
         }
         BlockState state = chest.getCachedState();
         return state.isOf(Blocks.CHEST)

@@ -11,6 +11,8 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Runtime configuration for stats, rare drops, dungeon spawning, and combat AI. */
 public class MimicConfig {
@@ -44,6 +46,13 @@ public class MimicConfig {
     public boolean enableTongueGrapple = true;
     public boolean enableLungeDash = true;
     public boolean ambushRepackInPlace = true;
+    public boolean enableAmbientHints = true;
+
+    // Modpack Compatibility
+    public List<String> lootTableBlacklist = new ArrayList<>(List.of(
+            "minecraft:chests/spawn_bonus_chest",
+            "minecraft:chests/village/"
+    ));
 
     public static MimicConfig get() {
         if (instance == null) {

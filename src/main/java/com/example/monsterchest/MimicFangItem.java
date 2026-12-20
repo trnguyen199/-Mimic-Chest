@@ -15,7 +15,9 @@ import java.util.List;
 /** Venomous dagger crafted from Mimic teeth that poisons targets and punishes poisoned foes. */
 public class MimicFangItem extends SwordItem {
     private static final int POISON_TICKS = 60;
+    private static final int SLOWNESS_TICKS = 40;
     private static final float POISONED_BONUS_DAMAGE = 2.0f;
+    private static final float LIFESTEAL_AMOUNT = 1.5f;
 
     public MimicFangItem(Settings settings) {
         super(ToolMaterials.IRON, settings.attributeModifiers(
@@ -34,6 +36,8 @@ public class MimicFangItem extends SwordItem {
                 target.damage(attacker.getWorld().getDamageSources().magic(), POISONED_BONUS_DAMAGE);
             }
             target.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, POISON_TICKS, 0), attacker);
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_TICKS, 0), attacker);
+            attacker.heal(LIFESTEAL_AMOUNT);
         }
         return super.postHit(stack, target, attacker);
     }
