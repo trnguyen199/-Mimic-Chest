@@ -1,4 +1,4 @@
-# Monster Chest (Mimic Chest) — v1.1.0
+# Monster Chest (Mimic Chest) — v1.2.0
 
 A survival-ready Minecraft mod that disguises deadly **Mimic Chests** among dungeon and structure loot. Open the wrong chest and watch it snap awake with fangs, a purple grapple tongue, and relentless pursuit.
 
@@ -13,9 +13,12 @@ A survival-ready Minecraft mod that disguises deadly **Mimic Chests** among dung
   - **Ambush Repack**: Returns to its pedestal or repacks in-place into a closed chest after losing its target.
 - **Rare Loot & New Items**:
   - Defeating a Mimic drops **Mimic Teeth**, wood/iron, XP, and configurable rare loot rolls (Diamonds, Emeralds, Golden Apples, Enchanted Books, Netherite Scrap, Echo Shards, Totem of Undying, Enchanted Golden Apples).
-  - Craftable **Monster Chest** trap, **Mimic Fang** weapon, and **Mimic Spawn Egg**.
+  - Craftable **Monster Chest** trap, **Mimic Fang** (Poison, Slowness, 1.5 HP lifesteal, bonus damage to poisoned targets), **Mimic Shield** (reflects 2.5 thorns damage & slows attackers when blocking), **Mimic Charm** (chimes when a Mimic is within 10 blocks), and **Mimic Spawn Egg**.
+- **Modpack Disguise & Ambient Hints**:
+  - Placed Mimic Chests display as **"Chest"** on Jade / WTHIT / F3 until awakened.
+  - Optional subtle purple particle & creak hints (`enableAmbientHints`) on disguised chests.
 - **Runtime Configuration (`config/monster_chest.json`)**:
-  - Auto-generated on launch; customize health, bite/tongue damage, poison duration, rare drop rates/rolls, dungeon spawn rates, and AI toggles.
+  - Auto-generated on launch; customize health, bite/tongue damage, poison duration, rare drop rates/rolls, dungeon spawn rates, `lootTableBlacklist`, and AI toggles.
   - Reload live in-game with `/monsterchest reload`.
 
 ## Installation
